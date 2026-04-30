@@ -1,98 +1,125 @@
 git remote -v
-# نظام التحكم بالإيماءات اليدوية (Hand Gesture Control System)
+# نظام التحكم بالإيماءات اليدوية — Hand Gesture Control System
 
-نظام للتحكم في الحاسوب باستخدام إيماءات اليد من خلال الكاميرا، مع ميزات التحكم في الصوت والوسائط.
+نظام للتحكم في مستوى الصوت وتشغيل الوسائط باستخدام إيماءات اليد عبر الكاميرا، مبني على MediaPipe.
+
+---
 
 ## المميزات
 
-- **التحكم في الصوت**: ضبط مستوى صوت النظام عن طريق فتح أو إغلاق اليد.
-- **التحكم في الوسائط**: التحكم في تشغيل الموسيقى/الفيديو من خلال إيماءات الأصابع المحددة:
-  - **تشغيل/إيقاف مؤقت**: لمس الإبهام والسبابة.
-  - **المسار التالي**: لمس الإبهام والوسطى.
-  - **المسار السابق**: لمس الإبهام والبنصر.
+| الوضع | اليد | الإيماءة | الإجراء |
+|-------|------|----------|---------|
+| **volume** | أي يد (قابل للضبط) | يد مفتوحة | رفع الصوت |
+| **volume** | أي يد (قابل للضبط) | قبضة مغلقة | خفض الصوت |
+| **music** | اليد اليمنى | إبهام + سبابة | تشغيل / إيقاف مؤقت |
+| **music** | اليد اليمنى | إبهام + وسطى | المسار التالي |
+| **music** | اليد اليمنى | إبهام + بنصر | المسار السابق |
+
+---
+
+## هيكل المشروع
+
+```
+├── main.py                       # نقطة الدخول
+├── requirements.txt
+├── gesture_control/
+│   ├── __init__.py
+│   ├── config.py                 # الثوابت وإعدادات الضبط
+│   ├── utils.py                  # دوال مشتركة (مسافات، كشف اليد، مؤقت الكولداون)
+│   ├── music_control.py          # وحدة التحكم في الوسائط
+│   └── volume_control.py         # وحدة التحكم في الصوت
+```
+
+---
 
 ## المتطلبات
 
-- Python 3.7+
-- OpenCV
-- Mediapipe
-- PyAutoGUI
-- PyCaw
+- Python 3.8+
+- Windows (لأن `pycaw` تعمل على Windows فقط)
 
 ## التثبيت
 
-1.  قم بنسخ المستودع:
-    ```bash
-    git clone https://github.com/your-username/hand-gesture-control.git
-    cd hand-gesture-control
-    ```
-
-2.  قم بتثبيت الحزم المطلوبة:
-    ```bash
-    pip install -r requirements.txt
-    ```
+```bash
+git clone https://github.com/your-username/hand-gesture-control.git
+cd hand-gesture-control
+pip install -r requirements.txt
+```
 
 ## الاستخدام
 
--   **لتشغيل التحكم في الصوت (اليد اليمنى فقط)**:
-    ```bash
-    python "onlyvoice control.py"
-    ```
--   **لتشغيل التحكم في الصوت (أي يد)**:
-    ```bash
-    python onlyvoiceR&L-control.py
-    ```
--   **لتشغيل التحكم في الموسيقى**:
-    ```bash
-    python onlymusic.py
-    ```
+```bash
+# التحكم في الصوت (أي يد)
+python main.py volume
+
+# التحكم في الصوت (اليد اليسرى فقط)
+python main.py volume --hand left
+
+# التحكم في الصوت (اليد اليمنى فقط)
+python main.py volume --hand right
+
+# التحكم في الوسائط (اليد اليمنى)
+python main.py music
+```
+
+اضغط **Q** أو **ESC** للخروج.
 
 ---
 
 # Hand Gesture Control System
 
-A computer vision application that allows users to control system volume and media playback using hand gestures captured through a webcam.
+A computer-vision application that lets you control system volume and media playback using hand gestures captured through a webcam, powered by [MediaPipe](https://mediapipe.dev/).
 
 ## Features
 
--   **Volume Control**: Adjust system volume by opening or closing your hand.
--   **Media Control**: Control music/video playback with specific finger gestures:
-    -   **Play/Pause**: Touch thumb and index finger.
-    -   **Next Track**: Touch thumb and middle finger.
-    -   **Previous Track**: Touch thumb and ring finger.
+| Mode | Hand | Gesture | Action |
+|------|------|---------|--------|
+| **volume** | Configurable | Open hand | Volume up |
+| **volume** | Configurable | Closed fist | Volume down |
+| **music** | Right hand | Thumb + index | Play / Pause |
+| **music** | Right hand | Thumb + middle | Next track |
+| **music** | Right hand | Thumb + ring | Previous track |
+
+## Project Structure
+
+```
+├── main.py                       # Entry point
+├── requirements.txt
+├── gesture_control/
+│   ├── __init__.py
+│   ├── config.py                 # Tunable constants
+│   ├── utils.py                  # Shared helpers (distance, hand state, cooldown)
+│   ├── music_control.py          # Media control module
+│   └── volume_control.py         # Volume control module
+```
 
 ## Requirements
 
--   Python 3.7+
--   OpenCV
--   Mediapipe
--   PyAutoGUI
--   PyCaw
+- Python 3.8+
+- Windows (pycaw is Windows-only)
 
 ## Installation
 
-1.  Clone the repository:
-    ```bash
-    git clone https://github.com/your-username/hand-gesture-control.git
-    cd hand-gesture-control
-    ```
-
-2.  Install the required packages:
-    ```bash
-    pip install -r requirements.txt
-    ```
+```bash
+git clone https://github.com/your-username/hand-gesture-control.git
+cd hand-gesture-control
+pip install -r requirements.txt
+```
 
 ## Usage
 
--   **To run volume control (Right Hand Only)**:
-    ```bash
-    python "onlyvoice control.py"
-    ```
--   **To run volume control (Any Hand)**:
-    ```bash
-    python onlyvoiceR&L-control.py
-    ```
--   **To run music control**:
-    ```bash
-    python onlymusic.py
-    ```
+```bash
+# Volume control (any hand)
+python main.py volume
+
+# Volume control (left hand only)
+python main.py volume --hand left
+
+# Volume control (right hand only)
+python main.py volume --hand right
+
+# Media control (right hand)
+python main.py music
+```
+
+Press **Q** or **ESC** to exit.
+
